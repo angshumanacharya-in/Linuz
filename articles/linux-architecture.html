@@ -1,0 +1,513 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux Architecture | Tabspace</title>
+  <meta name="description" content="Explore the internal architecture of Linux. Learn about the Linux kernel, shell, user space, kernel space, system calls, and major system components.">
+  <meta name="keywords" content="Linux architecture, Linux kernel, user space, kernel space, system calls, Linux shell, monolithic kernel, microkernel">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux-architecture/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Linux Architecture">
+  <meta property="og:description" content="Explore the internal architecture of Linux, including the kernel, shell, user space, kernel space, and system calls.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux-architecture/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Linux Architecture",
+    "description": "Detailed guide on Linux architecture, covering the kernel, shell, user space, kernel space, system calls, and operating system components.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux-architecture/",
+    "about": [
+      {"@type": "Thing", "name": "Linux Architecture"},
+      {"@type": "Thing", "name": "Linux Kernel"},
+      {"@type": "Thing", "name": "System Calls"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Vertical Execution Flow Diagram */
+  .flow-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    background-color: var(--bg-main);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .flow-step {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-color);
+    color: var(--text-main);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+  }
+
+  .flow-arrow {
+    color: var(--glow-color);
+    font-size: 1rem;
+    line-height: 1;
+    font-family: monospace !important;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Linux Architecture</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand the layered architecture of Linux and the specific responsibility of each layer.</li>
+      <li>Explore the five major components of Linux architecture: Kernel, Shell, User Space, System Calls, and Linux Components.</li>
+      <li>Examine core kernel responsibilities including process, memory, device, file system, network, and security management.</li>
+      <li>Distinguish between monolithic, microkernel, and hybrid kernel designs.</li>
+      <li>Comprehend the boundary between user space and kernel space and how system calls bridge them safely.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction</h2>
+    <p>In the previous class, we learned what Linux is, how it evolved from Unix, the importance of the GNU Project, and the philosophy of open-source software.</p>
+    <p>In this class, we will explore the internal architecture of Linux. Understanding Linux architecture is essential because every command you execute, every application you run, and every file you access interacts with different components of the operating system.</p>
+    <p>Linux follows a layered architecture where each layer has a specific responsibility. These layers work together to provide a stable, secure, and efficient computing environment.</p>
+    <p>By the end of this class, you will understand the five major components of Linux architecture: <strong>Kernel, Shell, User Space, System Calls, and Linux Components</strong>. These concepts form the foundation for system administration, shell scripting, programming, networking, DevOps, and kernel development.</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. What is Linux Architecture?</h2>
+    <p>Linux architecture describes how the different parts of the operating system are organized and how they communicate with each other.</p>
+    <p>At a high level, Linux consists of four major layers:</p>
+
+    <div class="flow-container">
+      <div class="flow-step">User Applications</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Shell & System Utilities</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">System Call Interface</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Linux Kernel</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Hardware</div>
+    </div>
+
+    <p style="margin-top: 1.5rem;">Every user action passes through these layers before reaching the hardware. For example: You type a command → Shell interprets it → System call is made → Kernel processes the request → Hardware performs the operation → Result returns to the user.</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. The Kernel</h2>
+    <p>The kernel is the heart of the Linux operating system. It is the first software loaded into memory during the boot process and remains active until the system is shut down. The kernel manages all hardware resources and provides services to applications. Without the kernel, software cannot communicate with hardware.</p>
+
+    <h3>Responsibilities of the Kernel</h3>
+    <p>The Linux kernel performs several critical functions:</p>
+    <ul>
+      <li><strong>Process Management:</strong> A process is a running instance of a program. The kernel is responsible for creating processes, scheduling processes, terminating processes, switching between processes, and allocating CPU time (e.g., ensuring each active process gets CPU time efficiently).</li>
+      <li><strong>Memory Management:</strong> Memory is one of the most valuable resources in a computer. The kernel manages RAM allocation, virtual memory, swap space, memory protection, and shared memory to maximize performance and prevent program interference.</li>
+      <li><strong>Device Management:</strong> Linux communicates with hardware using device drivers. The kernel controls devices such as keyboards, mice, hard drives, SSDs, USB devices, printers, network cards, and graphics cards. Applications communicate through the kernel rather than directly with hardware.</li>
+      <li><strong>File System Management:</strong> Linux stores information in file systems. The kernel manages reading/writing files, creating/deleting directories, permissions, and mounting storage devices supporting formats like ext4, XFS, Btrfs, FAT32, NTFS, and ISO9660.</li>
+      <li><strong>Network Management:</strong> The kernel includes a complete networking stack managing TCP/IP, UDP, routing, firewalls, network interfaces, and packet transmission, making Linux ideal for servers, routers, and cloud infrastructure.</li>
+      <li><strong>Security Management:</strong> The kernel enforces security by managing user authentication, process isolation, file permissions, access control, capabilities, and security modules such as SELinux and AppArmor.</li>
+    </ul>
+
+    <h3>Types of Kernels</h3>
+    <p>Different operating systems use different kernel designs:</p>
+    <ul>
+      <li><strong>Monolithic Kernel (Used by Linux):</strong> Most operating system services run in kernel space, offering high performance, fast communication between components, and support for loadable kernel modules. Advantages include excellent performance and mature architecture, while disadvantages include a larger kernel size and potential system-wide impact from a faulty module.</li>
+      <li><strong>Microkernel:</strong> Keeps only essential services inside the kernel while most services run in user space. Advantages include better fault isolation, easier maintenance, and improved security, offset by additional communication overhead and slightly lower performance (Examples: MINIX, QNX).</li>
+      <li><strong>Hybrid Kernel:</strong> Combines ideas from monolithic and microkernel architectures (Examples: Microsoft Windows, Apple's XNU used in macOS).</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. The Shell</h2>
+    <p>The shell is the command interpreter of Linux. It acts as an interface between the user and the kernel. The shell accepts commands from the user, interprets them, and requests the kernel to perform the desired operation. Without the shell, interacting with Linux from the command line would not be possible.</p>
+
+    <h3>How the Shell Works</h3>
+    <p>Consider the command <code>ls</code>. The shell reads the command, parses it, locates the executable program, requests the kernel to execute it, and displays the output. The shell itself does not execute hardware operations—it relies on the kernel.</p>
+
+    <h3>Common Linux Shells</h3>
+    <ul>
+      <li><strong>Bash (Bourne Again Shell):</strong> The default shell for many Linux distributions featuring command history, tab completion, variables, loops, functions, and scripting.</li>
+      <li><strong>Zsh:</strong> Provides additional features such as improved auto-completion, better customization, advanced prompts, and a rich plugin ecosystem.</li>
+      <li><strong>Fish Shell:</strong> Designed for ease of use with syntax highlighting, intelligent suggestions, and easy configuration.</li>
+      <li><strong>Korn Shell (ksh):</strong> Popular in enterprise Unix environments.</li>
+      <li><strong>C Shell (csh):</strong> Uses syntax similar to the C programming language.</li>
+    </ul>
+
+    <h3>Shell vs Terminal</h3>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Terminal</th>
+          <th>Shell</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Application that provides a command-line window</td>
+          <td>Program that interprets commands</td>
+        </tr>
+        <tr>
+          <td>Displays output</td>
+          <td>Executes commands</td>
+        </tr>
+        <tr>
+          <td>Examples: GNOME Terminal, Konsole, xterm</td>
+          <td>Bash, Zsh, Fish</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 1rem;">Note: The terminal hosts the shell.</p>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. User Space vs. Kernel Space</h2>
+    <p>Linux separates execution into two primary areas: <strong>User Space</strong> and <strong>Kernel Space</strong>.</p>
+    <ul>
+      <li><strong>User Space:</strong> Where normal applications execute (e.g., web browsers, text editors, office applications, Python programs, games, media players). Applications running here cannot directly access hardware and must request services from the kernel, ensuring better security, improved stability, process isolation, and memory protection.</li>
+      <li><strong>Kernel Space:</strong> Reserved for the Linux kernel and its core services. Only privileged code executes here, giving unrestricted access to the CPU, RAM, hardware devices, interrupts, and system resources. Because of this, bugs in kernel space are much more serious than bugs in user space.</li>
+    </ul>
+
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Feature / Aspect</th>
+          <th>User Space</th>
+          <th>Kernel Space</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Execution</td>
+          <td>Runs applications</td>
+          <td>Runs the kernel</td>
+        </tr>
+        <tr>
+          <td>Privileges</td>
+          <td>Limited privileges</td>
+          <td>Full privileges</td>
+        </tr>
+        <tr>
+          <td>Hardware Access</td>
+          <td>Cannot directly access hardware</td>
+          <td>Full hardware access</td>
+        </tr>
+        <tr>
+          <td>Environment</td>
+          <td>Safer environment</td>
+          <td>Critical system environment</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 6 -->
+  <section class="section-card">
+    <h2>6. System Calls</h2>
+    <p>Applications cannot directly communicate with hardware. Instead, they use system calls. A system call is a controlled interface through which a program requests services from the Linux kernel. System calls provide a secure boundary between user space and kernel space.</p>
+
+    <h3>Why Are System Calls Needed?</h3>
+    <p>Without system calls, any application could directly modify hardware or memory, making the system unstable and insecure. System calls ensure that access is controlled, permissions are checked, and resources are managed safely.</p>
+
+    <h3>Common System Calls</h3>
+    <ul>
+      <li><strong>File Operations:</strong> <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code></li>
+      <li><strong>Process Management:</strong> <code>fork()</code>, <code>exec()</code>, <code>wait()</code>, <code>exit()</code></li>
+      <li><strong>Memory Management:</strong> <code>mmap()</code>, <code>brk()</code></li>
+      <li><strong>Device Operations:</strong> <code>ioctl()</code></li>
+      <li><strong>Networking:</strong> <code>socket()</code>, <code>bind()</code>, <code>connect()</code>, <code>send()</code>, <code>recv()</code></li>
+    </ul>
+
+    <h3>Example of a System Call Flow</h3>
+    <p>Suppose you save a file in a text editor:</p>
+    <ul>
+      <li>You click Save.</li>
+      <li>The application requests to write the file.</li>
+      <li>A <code>write()</code> system call is made.</li>
+      <li>The kernel checks permissions.</li>
+      <li>The kernel communicates with the storage device.</li>
+      <li>The file is written to disk.</li>
+      <li>Success or failure is returned to the application.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. Linux Components</h2>
+    <p>A complete Linux operating system consists of multiple components working together:</p>
+    <ul>
+      <li><strong>Linux Kernel:</strong> Responsible for managing hardware and system resources.</li>
+      <li><strong>Shell:</strong> Provides the command-line interface.</li>
+      <li><strong>System Libraries:</strong> Contain reusable functions used by applications (e.g., <code>glibc</code>, <code>libpthread</code>, <code>OpenSSL</code>). Applications use these libraries instead of communicating directly with the kernel.</li>
+      <li><strong>System Utilities:</strong> Programs that perform administrative and user tasks (e.g., <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>ps</code>, <code>top</code>, <code>grep</code>, <code>tar</code>, <code>find</code>).</li>
+      <li><strong>Daemons:</strong> Background services that run continuously and start automatically during boot (e.g., <code>sshd</code>, <code>crond</code>, <code>systemd</code>, <code>rsyslogd</code>).</li>
+      <li><strong>Graphical User Interface (GUI):</strong> Desktop environments like GNOME, KDE Plasma, XFCE, Cinnamon, and MATE providing windows, menus, icons, and apps.</li>
+      <li><strong>Applications:</strong> User-facing software like Firefox, LibreOffice, VLC Media Player, GIMP, and Visual Studio Code.</li>
+    </ul>
+
+    <h3>How All Components Work Together & Workflow</h3>
+    <p>Consider opening a web browser: You click the browser icon in the GUI → Desktop environment launches the app → Application uses system libraries → Libraries make system calls → Kernel allocates memory and CPU time → Kernel communicates with the network card to download web pages → Browser displays content to the user.</p>
+
+    <div class="flow-container">
+      <div class="flow-step">User</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Application</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">System Libraries</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">System Calls</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Linux Kernel</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Hardware</div>
+    </div>
+  </section>
+
+  <!-- Section 8 -->
+  <section class="section-card">
+    <h2>8. Advantages of Linux Architecture</h2>
+    <ul>
+      <li>Clear separation between user space and kernel space.</li>
+      <li>Strong security through controlled access.</li>
+      <li>Efficient hardware management.</li>
+      <li>High stability and reliability.</li>
+      <li>Excellent multitasking capabilities.</li>
+      <li>Modular design with loadable kernel modules.</li>
+      <li>Scalability from embedded devices to supercomputers.</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we explored the architecture of the Linux operating system. We learned that the kernel is the core of Linux, responsible for managing hardware, memory, processes, files, networking, and security. We also examined the role of the shell as the user interface, understood the distinction between user space and kernel space, learned how system calls allow applications to safely request kernel services, and reviewed the major components that together form a complete Linux operating system.</p>
+    <br>
+    <p>This architectural understanding provides the foundation for learning Linux administration, shell scripting, programming, and system troubleshooting.</p>
+    <br>
+    <ul>
+      <li>Linux follows a layered architecture consisting of applications, shell, system call interface, kernel, and hardware.</li>
+      <li>The kernel is the central component responsible for resource management and hardware communication.</li>
+      <li>The shell acts as the command interpreter between the user and the kernel.</li>
+      <li>User space runs applications with limited privileges, while kernel space has unrestricted access to system resources.</li>
+      <li>System calls provide a secure mechanism for applications to request services from the kernel.</li>
+      <li>A complete Linux operating system includes the kernel, shell, system libraries, utilities, daemons, desktop environments, and user applications.</li>
+      <li>Understanding Linux architecture is essential for system administration, software development, DevOps, and advanced Linux topics covered later in the course.</li>
+    </ul>
+  </section>
+</div>

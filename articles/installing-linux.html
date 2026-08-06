@@ -1,0 +1,473 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installing Linux | Tabspace</title>
+  <meta name="description" content="Learn how to install Linux using various methods including native installation, dual boot, virtual machines, Live USB, and WSL. Step-by-step installation guide.">
+  <meta name="keywords" content="installing Linux, Linux installation guide, dual boot Linux, virtual machine Linux, bootable USB, disk partitioning, UEFI, Linux boot">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Installing Linux">
+  <meta property="og:description" content="Master the process of installing Linux on your computer or virtual environment with our comprehensive guide.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Installing Linux",
+    "description": "Comprehensive guide on how to install Linux, covering installation methods, bootable media, disk partitioning, and post-installation tasks.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux/",
+    "about": [
+      {"@type": "Thing", "name": "Linux Installation"},
+      {"@type": "Thing", "name": "Operating System Setup"},
+      {"@type": "Thing", "name": "Disk Partitioning"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Vertical Execution Flow Diagram */
+  .flow-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    background-color: var(--bg-main);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .flow-step {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-color);
+    color: var(--text-main);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+  }
+
+  .flow-arrow {
+    color: var(--glow-color);
+    font-size: 1rem;
+    line-height: 1;
+    font-family: monospace !important;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Installing Linux</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand various methods to install Linux, including native, dual boot, virtual machines, Live USB, and WSL.</li>
+      <li>Identify hardware system requirements and select a suitable Linux distribution.</li>
+      <li>Learn how to create bootable media using ISO images and USB flashing tools.</li>
+      <li>Distinguish between BIOS and UEFI firmware and configure disk partitioning (MBR vs. GPT).</li>
+      <li>Execute post-installation tasks, system updates, driver configurations, and driver management.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction</h2>
+    <p>In the previous class, we explored the architecture of the Linux operating system, including the kernel, shell, user space, system calls, and the major components that make Linux function. Before we can begin using Linux effectively, we first need to install it on a computer or virtual environment.</p>
+    <p>Installing Linux is a straightforward process, but there are several methods available depending on your goals. Whether you want to replace an existing operating system, install Linux alongside Windows, test it inside a virtual machine, or run it from a USB drive, understanding the installation process is essential.</p>
+    <p>In this class, we will learn about Installation Methods, Bootable Media, Disk Partitioning, Installation Types, and First Boot. By the end of this lesson, you will understand how to prepare and install Linux confidently on different systems.</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. Why Install Linux & System Requirements</h2>
+    <p>Linux is widely used for personal computing, software development, cloud computing, cybersecurity, data science, embedded systems, and enterprise servers. Installing Linux allows you to learn Linux administration, practice shell commands, develop software, host servers, experiment with open-source tools, build development environments, and explore operating system concepts.</p>
+    
+    <h3>System Requirements</h3>
+    <p>The hardware requirements vary depending on the Linux distribution. A typical desktop distribution such as Ubuntu requires:</p>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Recommended Specification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Processor</td>
+          <td>Dual-Core 2 GHz or higher</td>
+        </tr>
+        <tr>
+          <td>RAM</td>
+          <td>4 GB or more</td>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <td>25 GB or more</td>
+        </tr>
+        <tr>
+          <td>USB Drive</td>
+          <td>8 GB or larger</td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td>Recommended for updates</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 1rem;">Lightweight distributions such as Lubuntu or Linux Lite can run on systems with much lower specifications.</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. Choosing a Linux Distribution</h2>
+    <p>Before installation, you must choose a Linux distribution (distro) that suits your needs. Some popular choices include:</p>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Distribution</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ubuntu</td>
+          <td>Beginners and Developers</td>
+        </tr>
+        <tr>
+          <td>Linux Mint</td>
+          <td>Windows Users</td>
+        </tr>
+        <tr>
+          <td>Debian</td>
+          <td>Stability and Servers</td>
+        </tr>
+        <tr>
+          <td>Fedora</td>
+          <td>Developers and Latest Technologies</td>
+        </tr>
+        <tr>
+          <td>Arch Linux</td>
+          <td>Advanced Users</td>
+        </tr>
+        <tr>
+          <td>openSUSE</td>
+          <td>Enterprise and Development</td>
+        </tr>
+        <tr>
+          <td>Red Hat Enterprise Linux</td>
+          <td>Business and Enterprise</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 1rem;">For beginners, Ubuntu or Linux Mint are excellent choices because of their ease of installation and extensive community support.</p>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. Installation Methods</h2>
+    <p>Linux can be installed in several ways depending on your requirements:</p>
+    <ul>
+      <li><strong>Method 1: Native Installation:</strong> Installed directly onto the computer's storage device. Offers full hardware performance, direct access to system resources, and is suitable for daily use, but requires disk partitioning and changes the system permanently unless dual booting.</li>
+      <li><strong>Method 2: Dual Boot Installation:</strong> Allows two operating systems (e.g., Windows + Ubuntu or Windows + Fedora) to coexist on the same computer using a bootloader startup selection. Offers full performance for both, but requires disk partitioning and complex bootloader configuration.</li>
+      <li><strong>Method 3: Virtual Machine Installation:</strong> Installed inside virtualization software like Oracle VirtualBox, VMware Workstation, Microsoft Hyper-V, or GNOME Boxes. Provides a safe testing environment without host OS changes, though with a slight performance overhead. Highly recommended for beginners.</li>
+      <li><strong>Method 4: Live USB:</strong> Boot directly from a USB drive without installing the operating system. Great for testing hardware compatibility and portability, though slower than installed systems.</li>
+      <li><strong>Method 5: Windows Subsystem for Linux (WSL):</strong> Windows users can install a Linux terminal and native tools inside Windows directly from the Microsoft Store without dual booting.</li>
+    </ul>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. Bootable Media, ISOs, and Firmware (BIOS vs. UEFI)</h2>
+    <p>A bootable medium is a storage device containing Linux installation files that can start the computer independently (typically USB flash drives). Linux distributions are distributed as ISO image files—exact copies of installation discs.</p>
+    
+    <h3>Creating Bootable Media</h3>
+    <p>Popular tools include Rufus (Windows), balenaEtcher (Windows, Linux, macOS), Ventoy, Fedora Media Writer, and Startup Disk Creator (Ubuntu). General steps involve inserting an 8 GB+ USB drive, opening the tool, selecting the downloaded ISO image, choosing the USB device, and writing the files.</p>
+
+    <h3>BIOS vs. UEFI Firmware</h3>
+    <p>Modern computers use firmware to initialize hardware before loading the operating system:</p>
+    <ul>
+      <li><strong>BIOS:</strong> Legacy firmware found on older computers, uses MBR partitioning and has limited features.</li>
+      <li><strong>UEFI:</strong> Modern replacement for BIOS offering a faster boot process, support for GPT partitioning, larger storage devices, and enhanced security features such as Secure Boot. Most modern systems use UEFI.</li>
+    </ul>
+    <p style="margin-top: 1rem;">To boot from USB, insert the drive, restart the computer, enter the boot menu (using keys like F12, Esc, F10, or F9), and select the USB drive.</p>
+  </section>
+
+  <!-- Section 6 -->
+  <section class="section-card">
+    <h2>6. Disk Partitioning</h2>
+    <p>A partition divides a physical storage device into separate logical sections, allowing multiple operating systems, better organization, easier backups, and flexible storage management.</p>
+
+    <h3>Partition Styles</h3>
+    <ul>
+      <li><strong>MBR (Master Boot Record):</strong> Older scheme supporting up to four primary partitions and disks up to ~2 TB.</li>
+      <li><strong>GPT (GUID Partition Table):</strong> Modern standard supporting many partitions, very large disks, and required for many UEFI systems. Recommended for modern installations.</li>
+    </ul>
+
+    <h3>Typical Linux Partitions</h3>
+    <ul>
+      <li><strong>Root Partition (<code>/</code>):</strong> Contains operating system files, applications, and configuration files (typical size: 20–50 GB or more).</li>
+      <li><strong>Home Partition (<code>/home</code>):</strong> Stores user documents, downloads, pictures, and personal settings, making reinstallation easier without data loss.</li>
+      <li><strong>Swap Partition:</strong> Acts as virtual memory when RAM is full and supports hibernation. Modern systems often use a swap file instead.</li>
+      <li><strong>EFI System Partition (ESP):</strong> Required on UEFI systems; stores bootloaders and firmware boot files (typical size: 100–500 MB).</li>
+    </ul>
+
+    <h3>Automatic vs. Manual Partitioning</h3>
+    <p><strong>Automatic Partitioning</strong> lets the installer create partitions automatically, making it easy and recommended for beginners. <strong>Manual Partitioning</strong> gives advanced users greater flexibility and control over mount points and file systems.</p>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. Installation Types, User Accounts, and First Boot</h2>
+    <p>Linux installers typically provide options to <strong>Erase Disk and Install Linux</strong> (removes all existing data), <strong>Install Alongside Existing Operating System</strong> (creates a dual boot), <strong>Manual Installation (Custom)</strong>, or OEM Installation.</p>
+
+    <h3>Creating a User Account</h3>
+    <p>During installation, you configure your full name, username, computer name, and password. This account becomes the primary administrative user and is typically granted administrative privileges via <code>sudo</code>.</p>
+
+    <h3>First Boot & Post-Installation Tasks</h3>
+    <p>After installation, the system restarts into Linux, initiating the login screen, desktop environment, and hardware detection. Afterward, you should perform essential post-installation tasks:</p>
+    <ul>
+      <li><strong>Update the System:</strong> Ensure access to the latest features, bug fixes, and security patches.</li>
+      <li><strong>Install Additional Software:</strong> Add web browsers, office suites, media players, and code editors.</li>
+      <li><strong>Configure Drivers:</strong> Set up hardware drivers for graphics cards, Wi-Fi adapters, and printers.</li>
+      <li><strong>Enable Firewall:</strong> Configure built-in firewall security tools.</li>
+      <li><strong>Create Backups:</strong> Establish an early backup strategy to protect important files.</li>
+    </ul>
+  </section>
+
+  <!-- Section 8 -->
+  <section class="section-card">
+    <h2>8. Best Practices for Installation</h2>
+    <ul>
+      <li>Download ISO images only from official sources and verify checksums when available.</li>
+      <li>Back up important data before beginning any installation process.</li>
+      <li>Use GPT and UEFI partition layouts on modern computer systems.</li>
+      <li>Prefer automatic partitioning if you are new to Linux.</li>
+      <li>Keep installation media handy for future system recovery.</li>
+      <li>Update your system immediately after the first successful boot and use strong passwords.</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we learned how Linux can be installed using different methods such as native installation, dual boot, virtual machines, Live USB, and Windows Subsystem for Linux. We explored the purpose of bootable media, the role of BIOS and UEFI during startup, and the importance of disk partitioning. We also examined common installation types, walked through the installation process, and discussed what happens during the first boot and the essential tasks to perform afterward. Understanding the installation process provides the foundation for working with Linux confidently in both personal and professional environments.</p>
+    <br>
+    <ul>
+      <li>Linux can be installed natively, alongside another operating system, inside a virtual machine, from a Live USB, or through Windows Subsystem for Linux.</li>
+      <li>Bootable USB drives are the most common installation medium.</li>
+      <li>Modern systems typically use UEFI firmware and GPT partitioning.</li>
+      <li>Common Linux partitions include the root (/), home (/home), swap, and EFI System Partition.</li>
+      <li>Automatic partitioning is recommended for beginners, while manual partitioning offers greater flexibility for advanced users.</li>
+      <li>The installation process includes selecting language, configuring storage, creating a user account, and installing the operating system.</li>
+      <li>After installation, it is important to update the system, install additional software, configure drivers, enable security features, and establish a backup strategy.</li>
+    </ul>
+  </section>
+</div>

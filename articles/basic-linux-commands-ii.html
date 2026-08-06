@@ -1,0 +1,415 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Linux Commands II | Tabspace</title>
+  <meta name="description" content="Learn core Linux file and directory management commands: mkdir, rmdir, touch, cp, mv, and rm. Learn how to create, copy, move, rename, and delete items from the CLI.">
+  <meta name="keywords" content="basic Linux commands, mkdir, rmdir, touch, cp, mv, rm, file management, directory management, Linux command line">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Basic Linux Commands II">
+  <meta property="og:description" content="Master file and directory management in Linux using mkdir, touch, cp, mv, and rm.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Basic Linux Commands II",
+    "description": "Comprehensive guide on essential Linux file management commands including mkdir, rmdir, touch, cp, mv, and rm.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux/",
+    "about": [
+      {"@type": "Thing", "name": "Linux File Management"},
+      {"@type": "Thing", "name": "Directory Operations"},
+      {"@type": "Thing", "name": "Terminal Commands"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Code Block */
+  .code-block {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+
+  .code-block pre {
+    margin: 0;
+  }
+
+  .code-block code {
+    font-family: 'Consolas', 'Fira Code', 'Courier New', monospace !important;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+  }
+
+  /* Vertical Execution Flow Diagram */
+  .flow-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    background-color: var(--bg-main);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .flow-step {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-color);
+    color: var(--text-main);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+  }
+
+  .flow-arrow {
+    color: var(--glow-color);
+    font-size: 1rem;
+    line-height: 1;
+    font-family: monospace !important;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Basic Linux Commands II</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Master directory creation using <code>mkdir</code> with nested parent paths (<code>-p</code>).</li>
+      <li>Understand how empty directories are removed safely via <code>rmdir</code>.</li>
+      <li>Create empty files and update file timestamps efficiently using <code>touch</code>.</li>
+      <li>Copy files and directory trees using <code>cp</code> with recursive flags (<code>-r</code>) and interactive prompts (<code>-i</code>).</li>
+      <li>Move and rename files and directories using the <code>mv</code> command.</li>
+      <li>Perform safe or recursive force deletions using the <code>rm</code> command.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction & File Management Workflow</h2>
+    <p>In the previous class, we learned how to navigate the Linux file system using commands such as <code>pwd</code>, <code>ls</code>, and <code>cd</code>. We also explored commands like <code>tree</code>, <code>clear</code>, and <code>history</code> that improve productivity while working in the terminal.</p>
+    <p>In this class, we will move one step further by learning how to create, copy, move, rename, and delete files and directories. These are among the most frequently used commands in Linux and are essential for everyday tasks such as organizing projects, managing documents, creating backups, and maintaining system files.</p>
+    
+    <div class="flow-container">
+      <div class="flow-step">Create Directory (mkdir)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Create Files (touch)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Copy Files (cp)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Move or Rename Files (mv)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Delete Files or Empty Dirs (rm / rmdir)</div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. Creating Directories with <code>mkdir</code></h2>
+    <p>The <code>mkdir</code> command stands for <strong>Make Directory</strong>. It is used to create one or more new directories (e.g., <code>mkdir Projects</code> or multiple directories like <code>mkdir Documents Downloads Pictures</code>).</p>
+    
+    <h3>Useful Options</h3>
+    <ul>
+      <li><strong><code>-p</code> (Parent):</strong> Automatically creates parent directories if they do not exist (e.g., <code>mkdir -p College/Semester1/Linux</code>).</li>
+      <li><strong><code>-v</code> (Verbose):</strong> Displays confirmation messages for each created directory.</li>
+    </ul>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. Removing Empty Directories with <code>rmdir</code></h2>
+    <p>The <code>rmdir</code> command stands for <strong>Remove Directory</strong> and is used strictly to remove <strong>empty</strong> directories (e.g., <code>rmdir Projects</code>). If a directory is not empty, <code>rmdir</code> fails with a "Directory not empty" error, requiring the use of <code>rm -r</code> instead.</p>
+    <ul>
+      <li><strong><code>rmdir -p</code>:</strong> Removes nested empty directories sequentially.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. Creating Files and Timestamps with <code>touch</code></h2>
+    <p>The <code>touch</code> command is primarily used to create empty files (e.g., <code>touch notes.txt</code> or multiple files like <code>touch file1.txt file2.txt file3.txt</code>). If a file already exists, <code>touch</code> updates its access and modification timestamps without altering its contents.</p>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. Copying Files and Directories with <code>cp</code></h2>
+    <p>The <code>cp</code> command stands for <strong>Copy</strong>. It copies files and directories from a source to a destination.</p>
+    
+    <h3>Key Options & Usage</h3>
+    <ul>
+      <li><strong>File Copy:</strong> <code>cp notes.txt backup.txt</code> or copying into a folder via <code>cp notes.txt Documents/</code>.</li>
+      <li><strong><code>-r</code> (Recursive):</strong> Required to copy entire directory structures (e.g., <code>cp -r Projects Backup</code>).</li>
+      <li><strong><code>-p</code> (Preserve):</strong> Preserves file attributes such as permissions, ownership, and timestamps.</li>
+      <li><strong><code>-i</code> (Interactive):</strong> Prompts the user before overwriting any existing file (e.g., <code>overwrite 'Backup/file.txt'?</code>).</li>
+      <li><strong><code>-v</code> (Verbose):</strong> Displays each file being processed.</li>
+    </ul>
+  </section>
+
+  <!-- Section 6 -->
+  <section class="section-card">
+    <h2>6. Moving and Renaming with <code>mv</code></h2>
+    <p>The <code>mv</code> command stands for <strong>Move</strong>. It is used to move files and directories or rename them (since renaming is technically moving an item to a new name within the same location).</p>
+    <ul>
+      <li><strong>Moving:</strong> <code>mv notes.txt Documents/</code></li>
+      <li><strong>Renaming:</strong> <code>mv old.txt new.txt</code> or renaming directories via <code>mv Projects LinuxProjects</code>.</li>
+      <li><strong>Safety options:</strong> <code>mv -i</code> prompts before overwriting, and <code>mv -v</code> displays details.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. Deleting Files and Directories with <code>rm</code></h2>
+    <p>The <code>rm</code> command stands for <strong>Remove</strong>. Unlike graphical operating systems, files deleted via <code>rm</code> do not go to a recycle bin or trash by default and are permanently removed.</p>
+    <ul>
+      <li><strong>File Deletion:</strong> <code>rm notes.txt</code> or multiple files via <code>rm file1.txt file2.txt</code>.</li>
+      <li><strong><code>-r</code> (Recursive):</strong> Deletes directories and all their contents.</li>
+      <li><strong><code>-i</code> (Interactive):</strong> Prompts for confirmation before deleting.</li>
+      <li><strong><code>-f</code> (Force):</strong> Forces deletion without prompting.</li>
+      <li><strong><code>-rf</code>:</strong> Recursively and forcefully deletes files/directories without confirmation. <em>Warning: This is a powerful and dangerous command that can cause permanent data loss if misused.</em></li>
+    </ul>
+  </section>
+
+  <!-- Section 8 -->
+  <section class="section-card">
+    <h2>8. Best Practices & Common Mistakes</h2>
+    <ul>
+      <li>Always verify your current working directory with <code>pwd</code> before executing deletion commands.</li>
+      <li>Use interactive flags (<code>cp -i</code>, <code>mv -i</code>, <code>rm -i</code>) when learning to prevent accidental overwrites or data loss.</li>
+      <li>Use <code>ls</code> before and after file operations to confirm your results.</li>
+      <li>Avoid using <code>rm -rf</code> unless absolutely necessary.</li>
+      <li>Use <code>mkdir -p</code> to build complex directory trees cleanly and efficiently.</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we explored the core Linux commands used for creating, copying, moving, renaming, and deleting files and directories. We learned how mkdir creates directories, rmdir removes empty directories, and touch creates empty files or updates timestamps. We also examined the cp command for copying files and directories, the mv command for moving and renaming items, and the rm command for permanently deleting files and directories. These commands are used daily by Linux users and administrators and form the foundation of file management in the Linux command-line environment.</p>
+    <br>
+    <ul>
+      <li>mkdir creates one or more directories, with the -p option allowing nested directory creation.</li>
+      <li>rmdir removes only empty directories.</li>
+      <li>touch creates empty files and updates timestamps of existing files.</li>
+      <li>cp copies files and directories, with options such as -r, -i, -p, and -v providing additional functionality.</li>
+      <li>mv moves or renames files and directories without creating duplicates.</li>
+      <li>rm permanently deletes files, while rm -r removes directories recursively and rm -rf forcefully deletes files and directories without confirmation.</li>
+      <li>Interactive options (-i) help prevent accidental overwriting or deletion.</li>
+      <li>Careful use of file management commands is essential to avoid permanent data loss.</li>
+    </ul>
+  </section>
+</div>

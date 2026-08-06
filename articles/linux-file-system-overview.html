@@ -1,0 +1,389 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux File System Overview | Tabspace</title>
+  <meta name="description" content="Explore the Linux file system, hierarchical directory structure, FHS standards, important system directories like /etc and /var, mount points, and Linux vs. Windows file systems.">
+  <meta name="keywords" content="Linux file system, FHS, root directory, Linux directories, mount points, Linux vs Windows, virtual file systems, /etc, /var, /proc">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Linux File System Overview">
+  <meta property="og:description" content="Master the Linux file system, directory hierarchy standard (FHS), core system directories, and storage mounting.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Linux File System Overview",
+    "description": "Comprehensive guide to the Linux file system, hierarchical structure, FHS, system directories, and mounting.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux/",
+    "about": [
+      {"@type": "Thing", "name": "Linux File System"},
+      {"@type": "Thing", "name": "File System Hierarchy Standard"},
+      {"@type": "Thing", "name": "Mount Points"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Code Block */
+  .code-block {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+
+  .code-block pre {
+    margin: 0;
+  }
+
+  .code-block code {
+    font-family: 'Consolas', 'Fira Code', 'Courier New', monospace !important;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Linux File System Overview</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand the File System Hierarchy Standard (FHS) and its core consistency goals.</li>
+      <li>Explore the root directory (<code>/</code>) and the hierarchical tree structure of Linux.</li>
+      <li>Examine essential system directories such as <code>/bin</code>, <code>/sbin</code>, <code>/etc</code>, <code>/home</code>, and <code>/var</code>.</li>
+      <li>Comprehend how virtual file systems like <code>/proc</code> and <code>/sys</code> expose kernel and hardware states.</li>
+      <li>Learn how mount points seamlessly integrate external storage devices into the directory tree.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction</h2>
+    <p>One of the most powerful and distinctive features of Linux is its file system. Unlike some operating systems that use multiple drive letters (such as C: or D: in Windows), Linux organizes everything into a single hierarchical directory structure that begins at the root directory (<code>/</code>).</p>
+    <p>In Linux, almost everything is treated as a file. Regular documents, directories, storage devices, printers, terminals, processes, and even system information are represented as files. This simple yet powerful philosophy makes Linux highly flexible and consistent.</p>
+    <p>Understanding the Linux file system is essential for every Linux user, developer, and system administrator. It helps you locate important files, install software, configure the system, troubleshoot problems, and manage storage efficiently.</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. What is a File System & Linux Philosophy</h2>
+    <p>A file system is a method used by an operating system to organize, store, retrieve, and manage files on storage devices such as hard disks, SSDs, USB drives, and optical media. It determines how files are stored, directories are organized, file names are managed, permissions are applied, free space is tracked, and data is retrieved.</p>
+    
+    <h3>The Linux Philosophy: "Everything is a File"</h3>
+    <p>This means that many system resources are represented as files, including regular files, directories, hard disks, USB devices, printers, network interfaces, and running processes (through <code>/proc</code>). This consistent design simplifies system management and programming.</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. Hierarchical Directory Structure & FHS</h2>
+    <p>Linux uses a hierarchical tree structure to organize files. Every directory branches out from the root directory (<code>/</code>), forming a tree-like structure.</p>
+    
+    <div class="code-block">
+      <pre><code>                 /
+               Root
+        ┌────────┼────────┐
+      /bin     /etc     /home
+        │        │          │
+      Files   Config     Users</code></pre>
+    </div>
+
+    <h3>File System Hierarchy Standard (FHS)</h3>
+    <p>The File System Hierarchy Standard (FHS) defines the standard directory structure used by most Linux distributions (such as Ubuntu, Debian, Fedora, RHEL, and openSUSE). Its goals are to maintain consistency across distributions, simplify software installation, improve system administration, and make Linux easier to learn.</p>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. The Root Directory (/) and Important System Directories</h2>
+    <p>The root directory (<code>/</code>) is the highest level of the Linux file system hierarchy, serving as the starting point for all files and directories.</p>
+
+    <h3>Key System Directories</h3>
+    <ul>
+      <li><strong><code>/bin</code>:</strong> Essential user command-line programs required for basic system operation (e.g., <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>cat</code>, <code>mkdir</code>, <code>pwd</code>).</li>
+      <li><strong><code>/sbin</code>:</strong> Essential system administration utilities intended primarily for administrators (e.g., <code>fsck</code>, <code>reboot</code>, <code>shutdown</code>, <code>mount</code>).</li>
+      <li><strong><code>/boot</code>:</strong> Files required during the boot process, including the Linux kernel (<code>vmlinuz</code>), initramfs, and GRUB configuration files.</li>
+      <li><strong><code>/dev</code>:</strong> Device files representing hardware components (e.g., <code>/dev/sda</code>, <code>/dev/null</code>, <code>/dev/tty</code>).</li>
+      <li><strong><code>/etc</code>:</strong> System-wide configuration files (e.g., <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/hostname</code>, <code>/etc/fstab</code>).</li>
+      <li><strong><code>/home</code>:</strong> Personal files and directories for regular users (e.g., <code>/home/alice</code>).</li>
+      <li><strong><code>/root</code>:</strong> Home directory for the root administrative user (distinct from the root directory <code>/</code>).</li>
+      <li><strong><code>/lib</code> & <code>/lib64</code>:</strong> Essential shared libraries required by programs in <code>/bin</code> and <code>/sbin</code>.</li>
+      <li><strong><code>/usr</code>:</strong> User applications, libraries, documentation, and development tools.</li>
+      <li><strong><code>/var</code>:</strong> Variable data that changes frequently, such as log files (<code>/var/log</code>), caches, and spool queues.</li>
+      <li><strong><code>/tmp</code>:</strong> Temporary files created by applications, usually cleared upon reboot.</li>
+      <li><strong><code>/proc</code> & <code>/sys</code>:</strong> Virtual file systems generated dynamically by the kernel to provide information about processes, CPU, memory, hardware, and drivers.</li>
+      <li><strong><code>/media</code> & <code>/mnt</code>:</strong> Directories for automatically mounted removable media (<code>/media</code>) and manual mount points (<code>/mnt</code>).</li>
+      <li><strong><code>/opt</code> & <code>/srv</code>:</strong> Optional third-party software packages (<code>/opt</code>) and data served by system services like web or FTP servers (<code>/srv</code>).</li>
+      <li><strong><code>/run</code>:</strong> Temporary runtime information like PID and socket files, recreated on boot.</li>
+    </ul>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. Mount Points and Virtual File Systems</h2>
+    <p>A mount point is a directory where a storage device or filesystem is attached to the Linux directory tree. Unlike Windows, Linux does not assign drive letters; instead, every storage device is mounted somewhere within the existing directory hierarchy (e.g., mounting a USB drive at <code>/media/USB_DRIVE</code> via <code>mount /dev/sdb1 /mnt</code>).</p>
+    
+    <h3>Virtual File Systems</h3>
+    <p>Directories like <code>/proc</code>, <code>/sys</code>, and <code>/run</code> do not exist physically on disk. They are virtual file systems whose contents are generated dynamically by the kernel to expose runtime states and hardware details.</p>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
+  <section class="section-card">
+    <h2>6. Linux File System vs. Windows File System</h2>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Linux</th>
+          <th>Windows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Directory Structure</td>
+          <td>Single directory tree starting at root (<code>/</code>)</td>
+          <td>Multiple drive letters (C:, D:, etc.)</td>
+        </tr>
+        <tr>
+          <td>Drive Organization</td>
+          <td>Uses mount points to attach filesystems</td>
+          <td>Separate root for each drive letter</td>
+        </tr>
+        <tr>
+          <td>Path Separator</td>
+          <td>Forward slash (<code>/</code>)</td>
+          <td>Backslash (<code>\</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. Best Practices</h2>
+    <ul>
+      <li>Avoid storing personal files in system directories; use <code>/home</code> for user data.</li>
+      <li>Keep configuration files in <code>/etc</code> intact unless necessary.</li>
+      <li>Monitor <code>/var/log</code> regularly for system logs and troubleshooting.</li>
+      <li>Mount and unmount removable storage devices properly before physical removal.</li>
+      <li>Understand the purpose of each directory before making manual changes.</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we explored the Linux file system and learned how Linux organizes files using a hierarchical directory structure rooted at the root directory (/). We studied the File System Hierarchy Standard (FHS), which standardizes the layout of directories across Linux distributions, making systems easier to understand and manage. We also examined the purpose of important directories such as /bin, /etc, /home, /usr, /var, and /boot, and learned how mount points integrate storage devices into the Linux file system. A solid understanding of the Linux file system is essential because nearly every task in Linux depends on knowing where files are located and how the directory hierarchy is organized.</p>
+    <br>
+    <ul>
+      <li>A file system organizes, stores, and manages files on storage devices.</li>
+      <li>Linux follows the philosophy that everything is a file, including hardware devices and system information.</li>
+      <li>The File System Hierarchy Standard (FHS) defines a consistent directory structure used by most Linux distributions.</li>
+      <li>The root directory (/) is the top-level directory from which all other directories originate.</li>
+      <li>Important directories include /bin, /boot, /dev, /etc, /home, /usr, /var, /tmp, /proc, /sys, /media, and /mnt, each serving a specific purpose.</li>
+      <li>Mount points allow storage devices and filesystems to become part of the Linux directory tree instead of being assigned drive letters.</li>
+      <li>Understanding the Linux file system is fundamental for system administration, software development, troubleshooting, and effective use of the operating system.</li>
+    </ul>
+  </section>
+</div>

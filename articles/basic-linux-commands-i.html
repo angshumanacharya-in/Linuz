@@ -1,0 +1,429 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Linux Commands I | Tabspace</title>
+  <meta name="description" content="Learn essential Linux commands for file system navigation and productivity: pwd, ls, cd, clear, tree, and history.">
+  <meta name="keywords" content="basic Linux commands, pwd, ls, cd, clear, tree, history, Linux file system navigation, command line workflow">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Basic Linux Commands I">
+  <meta property="og:description" content="Master fundamental Linux navigation and productivity commands like pwd, ls, cd, tree, and history.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Basic Linux Commands I",
+    "description": "Comprehensive guide on essential Linux commands including pwd, ls, cd, clear, tree, and history.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux/",
+    "about": [
+      {"@type": "Thing", "name": "Linux Commands"},
+      {"@type": "Thing", "name": "File System Navigation"},
+      {"@type": "Thing", "name": "Terminal Productivity"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Code Block */
+  .code-block {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+
+  .code-block pre {
+    margin: 0;
+  }
+
+  .code-block code {
+    font-family: 'Consolas', 'Fira Code', 'Courier New', monospace !important;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+  }
+
+  /* Vertical Execution Flow Diagram */
+  .flow-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    background-color: var(--bg-main);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .flow-step {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-color);
+    color: var(--text-main);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+  }
+
+  .flow-arrow {
+    color: var(--glow-color);
+    font-size: 1rem;
+    line-height: 1;
+    font-family: monospace !important;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Basic Linux Commands I</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand the core Linux command-line workflow for navigation and file inspection.</li>
+      <li>Master the <code>pwd</code> command to identify and verify absolute working directories.</li>
+      <li>Use the <code>ls</code> command with various options (<code>-l</code>, <code>-a</code>, <code>-h</code>, <code>-R</code>) to inspect directory contents.</li>
+      <li>Navigate the Linux file system efficiently using <code>cd</code> with absolute paths, relative paths, and special symbols.</li>
+      <li>Utilize <code>clear</code>, <code>tree</code>, and <code>history</code> commands to maintain workspace organization and improve productivity.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction & Command-Line Workflow</h2>
+    <p>Now that you understand the Linux terminal and command syntax, it's time to start using Linux through its command-line interface. Every Linux user, whether a beginner or an experienced system administrator, relies on a small set of fundamental commands every day.</p>
+    <p>In this class, we will explore six of the most frequently used Linux commands: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>clear</code>, <code>tree</code>, and <code>history</code>. These commands allow you to navigate the Linux file system, view directory contents, manage your workspace, and improve productivity.</p>
+    
+    <div class="flow-container">
+      <div class="flow-step">Find where you are (pwd)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">View available files (ls)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Move to another directory (cd)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">View contents again (ls/tree)</div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. The <code>pwd</code> Command</h2>
+    <p>The <code>pwd</code> command stands for <strong>Print Working Directory</strong>. It displays the absolute path of the directory you are currently working in.</p>
+    <div class="code-block">
+      <pre><code>pwd</code></pre>
+    </div>
+    <p>Example output: <code>/home/student</code>. The <code>pwd</code> command helps identify your current location, verify directory changes, build absolute paths, and avoid working in the wrong directory. Useful options include <code>pwd -P</code> (resolve symbolic links) and <code>pwd -L</code> (logical directory).</p>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. The <code>ls</code> Command</h2>
+    <p>The <code>ls</code> command stands for <strong>List</strong>. It displays the contents of a directory. You can list other directories by passing a path, such as <code>ls /etc</code>.</p>
+
+    <h3>Common Options</h3>
+    <ul>
+      <li><strong><code>ls -l</code>:</strong> Long listing showing detailed information including permissions, number of links, owner, group, file size, modification date, and name.</li>
+      <li><strong><code>ls -a</code>:</strong> Show hidden files (files beginning with a dot <code>.</code>).</li>
+      <li><strong><code>ls -lh</code>:</strong> Human-readable file sizes (KB, MB, GB instead of bytes).</li>
+      <li><strong><code>ls -r</code>:</strong> Display entries in reverse order.</li>
+      <li><strong><code>ls -lt</code>:</strong> Sort entries with recently modified files first.</li>
+      <li><strong><code>ls -R</code>:</strong> List all subdirectories recursively.</li>
+      <li><strong><code>ls -lah</code>:</strong> Combined options for hidden files, long format, and human-readable sizes.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. The <code>cd</code> Command</h2>
+    <p>The <code>cd</code> command stands for <strong>Change Directory</strong>. It allows you to move between directories using absolute paths, relative paths, or special symbols.</p>
+    
+    <h3>Special Symbols Reference</h3>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.</code></td>
+          <td>Current directory</td>
+        </tr>
+        <tr>
+          <td><code>..</code></td>
+          <td>Parent directory</td>
+        </tr>
+        <tr>
+          <td><code>~</code></td>
+          <td>Home directory (or just typing <code>cd</code>)</td>
+        </tr>
+        <tr>
+          <td><code>/</code></td>
+          <td>Root directory</td>
+        </tr>
+        <tr>
+          <td><code>-</code></td>
+          <td>Previous directory (toggles back)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. The <code>clear</code> and <code>tree</code> Commands</h2>
+    <p>The <strong><code>clear</code></strong> command clears previously displayed text from the visible terminal window without deleting the command history. Alternatively, you can press the keyboard shortcut <strong><code>Ctrl + L</code></strong>.</p>
+    <p>The <strong><code>tree</code></strong> command displays directories and files in a hierarchical tree structure. If not installed by default, it can be added via <code>sudo apt install tree</code> (Debian/Ubuntu) or <code>sudo dnf install tree</code> (Fedora). Useful options include <code>tree -L 2</code> (limit depth), <code>tree -a</code> (show hidden files), and <code>tree -d</code> (directories only).</p>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
+  <section class="section-card">
+    <h2>6. The <code>history</code> Command</h2>
+    <p>The <code>history</code> command displays previously executed commands, assigning each a unique history number. You can reuse and execute commands efficiently using shortcuts:</p>
+    <ul>
+      <li><strong><code>!20</code>:</strong> Run command number 20.</li>
+      <li><strong><code>!!</code>:</strong> Repeat the last executed command.</li>
+      <li><strong><code>!ls</code>:</strong> Run the most recent command beginning with "ls".</li>
+      <li><strong><code>Ctrl + R</code>:</strong> Search backward interactively through command history.</li>
+      <li><strong><code>history -c</code>:</strong> Clear the current session history.</li>
+    </ul>
+  </section>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. Best Practices & Common Mistakes</h2>
+    <ul>
+      <li>Use <code>pwd</code> frequently to verify your current directory location.</li>
+      <li>Prefer <code>ls -lah</code> for comprehensive directory listings.</li>
+      <li>Leverage keyboard shortcuts like <code>Ctrl + L</code> and <code>Ctrl + R</code> for high efficiency.</li>
+      <li>Remember that Linux commands are case-sensitive and verify your paths before executing <code>cd</code>.</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we explored six of the most fundamental Linux commands used for navigation and productivity. We learned how the pwd command displays the current working directory, how ls lists directory contents with various useful options, and how cd allows movement through the Linux file system using absolute and relative paths. We also studied the clear command for maintaining a clean terminal, the tree command for visualizing directory hierarchies, and the history command for viewing and reusing previously executed commands. These commands are used constantly in everyday Linux work and form the foundation for nearly every command-line task you will perform in the future.</p>
+    <br>
+    <ul>
+      <li>pwd displays the absolute path of the current working directory.</li>
+      <li>ls lists files and directories, with options such as -l, -a, -h, -R, and -t providing additional information.</li>
+      <li>cd changes directories using absolute paths, relative paths, and special symbols like ., .., ~, and -.</li>
+      <li>clear (or Ctrl + L) clears the visible terminal screen without deleting command history.</li>
+      <li>tree presents the directory structure in a hierarchical tree format and supports options such as -L, -a, and -d.</li>
+      <li>history displays previously executed commands and allows users to search, repeat, and re-execute commands efficiently.</li>
+      <li>Mastering these basic commands is essential for effective navigation and productivity in the Linux command-line environment.</li>
+    </ul>
+  </section>
+</div>

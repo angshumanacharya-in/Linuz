@@ -1,0 +1,614 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Linux | Tabspace</title>
+  <meta name="description" content="Master Linux from beginner to advanced. In Class 1, explore the history of Unix, the Linux kernel, GNU Project, popular distributions, and open-source philosophy.">
+  <meta name="keywords" content="Linux course, introduction to Linux, what is Linux, Linux distributions, Linux vs Windows, Unix history, GNU project, open source software">
+  <meta name="author" content="Linux Course">
+  <link rel="canonical" href="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:title" content="Introduction to Linux – Class 1">
+  <meta property="og:description" content="Learn the fundamentals of Linux, its architecture, Unix origins, GNU project, and how to choose the right Linux distribution.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tabspacepresentations.com/blogs/topics/linux/">
+  
+  <!-- Schema.org Markup for Educational Course / Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Introduction to Linux",
+    "description": "Comprehensive guide introducing the Linux operating system, Unix history, GNU Project, distributions, and open source philosophy.",
+    "mainEntityOfPage": "https://tabspacepresentations.com/blogs/topics/linux/",
+    "about": [
+      {"@type": "Thing", "name": "Linux"},
+      {"@type": "Thing", "name": "Operating System"},
+      {"@type": "Thing", "name": "Unix"}
+    ]
+  }
+  </script>
+</head>
+
+<style>
+  /* Ensure full width expansion */
+  .topic-content-wrapper {
+    width: 100%;
+  }
+
+  .topic-content-wrapper h1 {
+    font-size: 2rem;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center;
+    width: 100%;
+  }
+
+  .topic-content-wrapper h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topic-content-wrapper h3 {
+    font-size: 1.05rem;
+    color: var(--glow-color);
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-content-wrapper p {
+    color: #d1d5db;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-content-wrapper li {
+    color: #d1d5db;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* Ad Slot Component Styles */
+  .ad-slot-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1.75rem 0;
+  }
+
+  .ad-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .ad-banner-horizontal {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    overflow: hidden;
+  }
+
+  /* Section Cards - Expanding Full Width */
+  .section-card {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .section-card:hover {
+    border-color: rgba(255, 109, 0, 0.4);
+    box-shadow: 0 0 12px -2px rgba(255, 109, 0, 0.15);
+  }
+
+  /* Learning Objectives Box */
+  .learning-card {
+    width: 100%;
+    background-color: rgba(34, 197, 94, 0.05);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-card h2 {
+    color: var(--accent-color);
+  }
+
+  .learning-card ul {
+    margin-bottom: 0;
+  }
+
+  /* Table Design */
+  .custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0 0.5rem 0;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .custom-table th {
+    background-color: #282828;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+  }
+
+  .custom-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Vertical Execution Flow Diagram */
+  .flow-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    background-color: var(--bg-main);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+  }
+
+  .flow-step {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-color);
+    color: var(--text-main);
+    padding: 0.65rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .flow-step:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-color);
+  }
+
+  .flow-arrow {
+    color: var(--glow-color);
+    font-size: 1rem;
+    line-height: 1;
+    font-family: monospace !important;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    width: 100%;
+    background-color: rgba(255, 109, 0, 0.05);
+    border: 1px solid var(--glow-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .summary-card h2 {
+    color: var(--glow-color);
+  }
+
+  .summary-card p {
+    margin-bottom: 0;
+  }
+</style>
+
+<div class="topic-content-wrapper">
+  <header>
+    <h1>Introduction to Linux</h1>
+  </header>
+
+  <!-- Learning Objectives -->
+  <section class="learning-card">
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Understand the origins of Linux, its relationship with Unix, and the role of the GNU Project.</li>
+      <li>Explore what the Linux kernel is and how it functions as the core component of an operating system.</li>
+      <li>Examine key characteristics of Linux including multi-user support, multitasking, portability, security, and stability.</li>
+      <li>Identify different Linux distributions and learn how to choose the right one for your specific goals.</li>
+      <li>Comprehend the open-source philosophy and its impact on modern technology and software collaboration.</li>
+    </ul>
+  </section>
+
+  <!-- AD SLOT 1: TOP CONTENT AD -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <section class="section-card">
+    <h2>1. Introduction to Linux</h2>
+    <p>Linux is one of the most influential operating systems in the history of computing. It powers everything from smartphones and personal computers to web servers, cloud platforms, embedded systems, and the world's fastest supercomputers. Whether you are a software developer, system administrator, cybersecurity professional, DevOps engineer, or cloud architect, learning Linux is an essential technology skill to master.</p>
+    <p>Unlike many proprietary operating systems, Linux is open source, meaning anyone can study its source code, modify it, and distribute their own versions. This openness has led to continuous innovation and widespread adoption across industries.</p>
+    <p>In this first class of our Linux course, we will explore the origins of Linux, understand its relationship with Unix, learn about the GNU Project, examine different Linux distributions, and understand the philosophy behind open-source software.</p>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section-card">
+    <h2>2. What is Linux?</h2>
+    <p>Linux is an open-source operating system kernel that serves as the core component of numerous operating systems collectively referred to as Linux distributions.</p>
+    <p>An operating system (OS) is software that manages computer hardware and provides services to applications. It acts as a bridge between users, software, and hardware.</p>
+    
+    <div class="flow-container">
+      <div class="flow-step">User Applications</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Linux Kernel & GNU Utilities</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">Computer Hardware</div>
+    </div>
+
+    <h3 style="margin-top: 1.5rem;">The Linux kernel is responsible for:</h3>
+    <ul>
+      <li>Managing the CPU</li>
+      <li>Managing memory</li>
+      <li>Managing hardware devices</li>
+      <li>Managing file systems</li>
+      <li>Process scheduling</li>
+      <li>Security</li>
+      <li>Networking</li>
+    </ul>
+
+    <p>However, the kernel alone cannot function as a complete operating system. It requires additional software such as command-line utilities, system libraries, package managers, graphical environments, and applications. When the Linux kernel is combined with GNU utilities and other software, it forms a complete Linux operating system.</p>
+
+    <h3>Popular Linux Distributions Include:</h3>
+    <ul>
+      <li>Ubuntu</li>
+      <li>Debian</li>
+      <li>Fedora</li>
+      <li>Red Hat Enterprise Linux</li>
+      <li>Arch Linux</li>
+      <li>Linux Mint</li>
+      <li>openSUSE</li>
+    </ul>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section-card">
+    <h2>3. Why is Linux Important?</h2>
+    <p>Linux has become the preferred operating system in many industries because it is:</p>
+    <ul>
+      <li>Free to use</li>
+      <li>Open source</li>
+      <li>Stable</li>
+      <li>Highly secure</li>
+      <li>Extremely customizable</li>
+      <li>Efficient</li>
+      <li>Reliable</li>
+      <li>Scalable</li>
+    </ul>
+
+    <h3>Today, Linux powers:</h3>
+    <ul>
+      <li>Most internet servers</li>
+      <li>Cloud platforms</li>
+      <li>Android smartphones</li>
+      <li>Embedded devices</li>
+      <li>Smart TVs</li>
+      <li>Routers</li>
+      <li>IoT devices</li>
+      <li>Supercomputers</li>
+    </ul>
+    <p>Major technology companies such as Google, Amazon, Microsoft, Meta, IBM, Intel, Oracle, and Netflix rely heavily on Linux infrastructure.</p>
+  </section>
+
+  <!-- AD SLOT 2: MID-ARTICLE TOPIC TRANSITION -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <section class="section-card">
+    <h2>4. Core Characteristics of Linux</h2>
+    <p>Some important characteristics include:</p>
+    <ul>
+      <li><strong>Multiuser:</strong> Multiple users can use the same system simultaneously. (Example: A university server may have hundreds of students logged in at the same time.)</li>
+      <li><strong>Multitasking:</strong> Linux can execute multiple programs simultaneously. (Example: You can browse the web, compile a program, listen to music, and download files all at the same time.)</li>
+      <li><strong>Portable:</strong> Linux can run on numerous hardware architectures including x86, x86-64, ARM, PowerPC, RISC-V, and IBM Mainframes.</li>
+      <li><strong>Secure:</strong> Linux includes several security features such as user permissions, groups, file ownership, authentication, firewall support, SELinux, and AppArmor.</li>
+      <li><strong>Stable:</strong> Linux systems can run continuously for months or even years with minimal downtime, making them ideal for enterprise servers.</li>
+      <li><strong>Open Source:</strong> Anyone can view the source code, modify it, improve it, and redistribute it under the license terms.</li>
+    </ul>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section-card">
+    <h2>5. History of Unix and Linux</h2>
+    <p>Understanding Linux requires understanding Unix.</p>
+    
+    <h3>Birth of Unix</h3>
+    <p>Unix was developed in 1969 at Bell Laboratories. The primary developers were Ken Thompson and Dennis Ritchie. Unix introduced many revolutionary concepts such as a hierarchical file system, multiuser environment, multitasking, small modular programs, pipes, and shell scripting. Many modern operating systems still use concepts introduced by Unix.</p>
+
+    <h3>Development of the C Programming Language</h3>
+    <p>Dennis Ritchie later developed the C programming language. Unix was rewritten in C, making it portable across different hardware platforms, which contributed greatly to Unix's popularity.</p>
+
+    <h3>Commercial Unix</h3>
+    <p>Over time, various companies developed commercial Unix versions like IBM AIX, HP-UX, Sun Solaris, and SCO Unix. Although powerful, these systems were expensive.</p>
+
+    <h3>Birth of Linux</h3>
+    <p>In 1991, a Finnish computer science student named Linus Torvalds started developing a free Unix-like kernel as a personal project. He announced it publicly on the Internet, inviting programmers worldwide to contribute, and this project became Linux. Initially, Linux consisted only of the kernel, but combined with GNU software, it evolved into a complete operating system.</p>
+  </section>
+
+  <!-- Section 6: Linux Timeline -->
+  <section class="section-card">
+    <h2>6. Linux History Timeline</h2>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Milestone Event</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1969</strong></td>
+          <td>Unix created at Bell Labs</td>
+        </tr>
+        <tr>
+          <td><strong>1973</strong></td>
+          <td>Unix rewritten in C</td>
+        </tr>
+        <tr>
+          <td><strong>1983</strong></td>
+          <td>GNU Project launched</td>
+        </tr>
+        <tr>
+          <td><strong>1985</strong></td>
+          <td>Free Software Foundation established</td>
+        </tr>
+        <tr>
+          <td><strong>1991</strong></td>
+          <td>Linux kernel released</td>
+        </tr>
+        <tr>
+          <td><strong>1992</strong></td>
+          <td>Linux licensed under the GNU General Public License (GPL)</td>
+        </tr>
+        <tr>
+          <td><strong>1993</strong></td>
+          <td>Debian project started</td>
+        </tr>
+        <tr>
+          <td><strong>1994</strong></td>
+          <td>Red Hat founded</td>
+        </tr>
+        <tr>
+          <td><strong>2004</strong></td>
+          <td>Ubuntu released</td>
+        </tr>
+        <tr>
+          <td><strong>2008</strong></td>
+          <td>Android introduced using the Linux kernel</td>
+        </tr>
+        <tr>
+          <td><strong>Present</strong></td>
+          <td>Linux powers millions of servers and devices worldwide.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- AD SLOT 3: BEFORE BEST PRACTICES -->
+  <div class="ad-slot-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-banner-horizontal">
+      <span>Horizontal Banner Ad Slot (728 × 90)</span>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <section class="section-card">
+    <h2>7. GNU Project & Free Software Foundation</h2>
+    <p>One of the most important milestones in computing history is the GNU Project. GNU stands for <strong>GNU's Not Unix</strong>. The GNU Project was started in 1983 by Richard Stallman with the goal of creating a completely free Unix-compatible operating system.</p>
+    <p>Before Linux existed, the GNU Project had already developed many essential tools like the GCC Compiler, Bash Shell, GNU Core Utilities, GDB Debugger, glibc, Make, and Binutils. However, the GNU Project lacked a working kernel; when Linus Torvalds released the Linux kernel, GNU software and the Linux kernel were combined to create a complete operating system, which is why some people refer to Linux as GNU/Linux.</p>
+    
+    <h3>Free Software Foundation (FSF)</h3>
+    <p>Richard Stallman also established the Free Software Foundation (FSF) to promote software freedom, supporting open development, user freedom, software sharing, and free licenses. The FSF maintains the GNU General Public License (GPL), one of the world's most influential open-source licenses.</p>
+  </section>
+
+  <!-- Section 8 -->
+  <section class="section-card">
+    <h2>8. Linux Distributions & Choosing a Distro</h2>
+    <p>A Linux distribution (or distro) is a complete operating system built around the Linux kernel, including package managers, system libraries, shell, desktop environments, applications, and utilities. Different distributions target different audiences.</p>
+
+    <h3>Popular Linux Distributions</h3>
+    <ul>
+      <li><strong>Ubuntu:</strong> Designed for beginners and desktop users, featuring easy installation, large community, excellent documentation, and Long-Term Support (LTS) releases. Suitable for beginners, developers, and students.</li>
+      <li><strong>Debian:</strong> Known for stability, reliability, and large software repositories; often used on production servers.</li>
+      <li><strong>Fedora:</strong> Sponsored by Red Hat, featuring the latest software, modern technologies, and developer-friendly tools. Ideal for developers and testing new Linux features.</li>
+      <li><strong>Red Hat Enterprise Linux (RHEL):</strong> Commercial enterprise Linux distribution used by banks, enterprises, and government organizations, offering professional support, long-term maintenance, and certified software.</li>
+      <li><strong>CentOS Stream:</strong> Provides a preview of upcoming RHEL features, commonly used for development and testing.</li>
+      <li><strong>Linux Mint:</strong> Designed to provide a Windows-like experience, excellent for desktop users transitioning from Windows.</li>
+      <li><strong>Arch Linux:</strong> Known for simplicity, rolling releases, and complete customization, recommended for experienced Linux users.</li>
+      <li><strong>openSUSE:</strong> Popular in enterprise and developer environments, offering the YaST configuration tool, stable enterprise editions, and a rolling release version (Tumbleweed).</li>
+    </ul>
+
+    <h3>Choosing a Linux Distribution</h3>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Your Goal</th>
+          <th>Recommended Distribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Learning Linux</td>
+          <td>Ubuntu</td>
+        </tr>
+        <tr>
+          <td>Programming</td>
+          <td>Ubuntu, Fedora</td>
+        </tr>
+        <tr>
+          <td>Servers</td>
+          <td>Debian, RHEL</td>
+        </tr>
+        <tr>
+          <td>Enterprise</td>
+          <td>RHEL</td>
+        </tr>
+        <tr>
+          <td>Desktop Use</td>
+          <td>Linux Mint</td>
+        </tr>
+        <tr>
+          <td>Advanced Users</td>
+          <td>Arch Linux</td>
+        </tr>
+        <tr>
+          <td>Rolling Release</td>
+          <td>Arch Linux, openSUSE Tumbleweed</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 9 -->
+  <section class="section-card">
+    <h2>9. Open Source Philosophy & Linux vs. Windows</h2>
+    <p>Linux follows the principles of open-source software, meaning the source code is publicly available and users have the freedom to study, modify, improve, share, and redistribute it. This collaborative development model encourages rapid innovation.</p>
+    
+    <h3>Advantages of Open Source</h3>
+    <ul>
+      <li><strong>Transparency:</strong> Anyone can inspect the code.</li>
+      <li><strong>Security:</strong> Thousands of developers review the code, helping identify and fix vulnerabilities.</li>
+      <li><strong>Cost:</strong> Most Linux distributions are free to download and use.</li>
+      <li><strong>Community Support:</strong> Millions of users contribute through documentation, forums, tutorials, bug reports, and code contributions.</li>
+      <li><strong>Flexibility:</strong> Linux can be customized for servers, desktops, embedded systems, IoT, robotics, and cloud platforms.</li>
+    </ul>
+
+    <h3>Linux vs Windows Comparison</h3>
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Linux</th>
+          <th>Windows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Source Code</td>
+          <td>Open Source</td>
+          <td>Proprietary</td>
+        </tr>
+        <tr>
+          <td>Cost</td>
+          <td>Mostly Free</td>
+          <td>Commercial</td>
+        </tr>
+        <tr>
+          <td>Security</td>
+          <td>High</td>
+          <td>Good</td>
+        </tr>
+        <tr>
+          <td>Customization</td>
+          <td>Extensive</td>
+          <td>Limited</td>
+        </tr>
+        <tr>
+          <td>Software Installation</td>
+          <td>Package Managers</td>
+          <td>Installers</td>
+        </tr>
+        <tr>
+          <td>Performance</td>
+          <td>Lightweight</td>
+          <td>Higher resource usage</td>
+        </tr>
+        <tr>
+          <td>Server Usage</td>
+          <td>Dominant</td>
+          <td>Less common</td>
+        </tr>
+        <tr>
+          <td>Community Support</td>
+          <td>Large</td>
+          <td>Large</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 10 -->
+  <section class="section-card">
+    <h2>10. Common Applications of Linux</h2>
+    <p>Linux is widely used across various advanced technology sectors:</p>
+    <ul>
+      <li>Cloud Computing</li>
+      <li>Web Hosting</li>
+      <li>Software Development</li>
+      <li>Artificial Intelligence & Machine Learning</li>
+      <li>DevOps & Cybersecurity</li>
+      <li>Embedded Systems & Robotics</li>
+      <li>Supercomputing & Networking</li>
+      <li>IoT Devices</li>
+    </ul>
+  </section>
+
+  <!-- Summary -->
+  <section class="summary-card">
+    <h2>Summary & Key Takeaways</h2>
+    <p>In this class, we explored the foundations of Linux by understanding what Linux is, how it evolved from Unix, and the role of the GNU Project in creating a complete operating system. We also learned about Linux distributions and the open-source philosophy that drives innovation and collaboration across the Linux ecosystem. These concepts form the foundation for the remainder of the course. In the next class, we will examine the internal architecture of Linux, including the kernel, shell, user space, system calls, and the major components that make the operating system function.</p>
+    <br>
+    <ul>
+      <li>Linux is an open-source operating system kernel.</li>
+      <li>A complete Linux operating system combines the Linux kernel with GNU software and other tools.</li>
+      <li>Linux originated from Unix principles and was created by Linus Torvalds in 1991.</li>
+      <li>The GNU Project provided essential software that complements the Linux kernel.</li>
+      <li>Linux distributions package the kernel with utilities, package managers, and applications.</li>
+      <li>Open-source software promotes collaboration, transparency, flexibility, and innovation.</li>
+      <li>Linux powers servers, cloud platforms, mobile devices, embedded systems, and supercomputers worldwide.</li>
+    </ul>
+  </section>
+</div>
